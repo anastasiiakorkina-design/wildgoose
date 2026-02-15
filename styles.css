@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Wild Goose Aberdeen — Digital Menu Styles
+   Brand: Dark, refined, modern hospitality
+   Palette: Deep charcoal base, warm gold accents, cream text
+   Typography: Playfair Display (headings) + Inter (body)
+   ========================================================================== */
+
+/* --- Design Tokens --- */
+:root {
+  /* Brand Colours */
+  --color-bg:          #1a1a1a;
+  --color-bg-elevated: #222222;
+  --color-bg-card:     #2a2a2a;
+  --color-surface:     #1e1e1e;
+  --color-border:      #3a3a3a;
+  --color-border-light:#2e2e2e;
+
+  --color-gold:        #c9a96e;
+  --color-gold-light:  #dfc191;
+  --color-gold-dark:   #a8884d;
+
+  --color-text:        #f0ece4;
+  --color-text-muted:  #a8a29e;
+  --color-text-dim:    #787470;
+
+  --color-accent:      #c9a96e;
+  --color-accent-hover:#dfc191;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Layout */
+  --max-width: 640px;
+  --radius:    8px;
+  --radius-sm: 4px;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Header --- */
+.site-header {
+  position: relative;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  background: linear-gradient(180deg, #222 0%, var(--color-bg) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.logo-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--color-gold);
+}
+
+.logo-text h1 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.tagline {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-top: var(--space-xs);
+}
+
+/* --- Navigation --- */
+.menu-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(26, 26, 26, 0.92);
+}
+
+.nav-inner {
+  display: flex;
+  gap: var(--space-xs);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.nav-link.active {
+  color: var(--color-bg);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+/* --- Main Content --- */
+.menu-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* --- Menu Sections --- */
+.menu-section {
+  padding: var(--space-2xl) 0;
+  animation: fadeIn 0.4s ease;
+}
+
+.menu-section[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-sm);
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* --- Subsections --- */
+.menu-subsection {
+  margin-bottom: var(--space-2xl);
+}
+
+.menu-subsection h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-gold);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* --- Menu Items --- */
+.menu-item {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.2s ease;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.item-name {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.item-price {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.item-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Dietary Tags */
+.dietary-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+}
+
+/* --- Options --- */
+.menu-item-options {
+  padding: var(--space-sm) 0 var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.options-label {
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-dim);
+  margin-bottom: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs) 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.option-price {
+  color: var(--color-gold-dark);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* --- Extras Grid --- */
+.extras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.extra-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.extra-item .item-price {
+  font-size: 0.85rem;
+}
+
+/* --- Menu Notes --- */
+.menu-note {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--color-text-dim);
+  margin-top: var(--space-md);
+  text-align: center;
+}
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+}
+
+.footer-info p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.footer-links {
+  margin: var(--space-lg) 0;
+}
+
+.btn-book {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-xl);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-bg);
+  background: var(--color-gold);
+  border-radius: 100px;
+  transition: all 0.3s ease;
+}
+
+.btn-book:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+.footer-note {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  line-height: 1.7;
+  margin-top: var(--space-lg);
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  :root {
+    --space-lg: 1.25rem;
+    --space-xl: 1.5rem;
+    --space-2xl: 2rem;
+  }
+
+  .logo-text h1 {
+    font-size: 1.6rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .extras-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+}
+
+/* --- Print Styles --- */
+@media print {
+  body {
+    background: #fff;
+    color: #1a1a1a;
+  }
+
+  .menu-nav,
+  .btn-book,
+  .footer-links {
+    display: none;
+  }
+
+  .menu-section[hidden] {
+    display: block !important;
+  }
+
+  .site-header {
+    background: none;
+    border-bottom: 2px solid #1a1a1a;
+  }
+
+  .logo-text h1,
+  .section-header h2,
+  .item-name {
+    color: #1a1a1a;
+  }
+
+  .tagline,
+  .menu-subsection h3,
+  .item-price,
+  .option-price,
+  .footer-brand {
+    color: #5a4a2e;
+  }
+
+  .item-desc,
+  .section-desc,
+  .option,
+  .extra-item {
+    color: #444;
+  }
+
+  .menu-item {
+    break-inside: avoid;
+  }
+
+  .extras-grid {
+    border-color: #ccc;
+    background: #ccc;
+  }
+
+  .extra-item {
+    background: #fff;
+  }
+
+  .section-header,
+  .menu-subsection h3 {
+    border-color: #ccc;
+  }
+
+  .site-footer {
+    background: none;
+    border-top: 1px solid #ccc;
+  }
+
+  .footer-info p,
+  .footer-note {
+    color: #666;
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild Goose — Table Signage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Print-ready table signage — A6 size (105mm x 148mm) */
+    @page {
+      size: 105mm 148mm;
+      margin: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .signage-card {
+      width: 105mm;
+      height: 148mm;
+      background: #1a1a1a;
+      color: #f0ece4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle border accent */
+    .signage-card::before {
+      content: '';
+      position: absolute;
+      inset: 5mm;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .signage-logo {
+      margin-bottom: 8mm;
+    }
+
+    .signage-logo svg {
+      width: 50px;
+      height: 50px;
+      color: #c9a96e;
+    }
+
+    .signage-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4mm;
+    }
+
+    .signage-subtitle {
+      font-size: 7pt;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 10mm;
+    }
+
+    .qr-container {
+      background: #ffffff;
+      padding: 5mm;
+      border-radius: 3px;
+      margin-bottom: 8mm;
+    }
+
+    .qr-container svg {
+      width: 35mm;
+      height: 35mm;
+      display: block;
+    }
+
+    .scan-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 11pt;
+      font-style: italic;
+      color: #c9a96e;
+      text-align: center;
+      margin-bottom: 3mm;
+    }
+
+    .scan-subtext {
+      font-size: 6.5pt;
+      font-weight: 300;
+      color: #a8a29e;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* Screen helper controls */
+    .controls {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .controls button {
+      padding: 10px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+      background: #c9a96e;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      margin: 0 8px;
+      transition: background 0.2s;
+    }
+
+    .controls button:hover {
+      background: #dfc191;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        display: block;
+      }
+
+      .controls {
+        display: none;
+      }
+
+      .signage-card {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <div class="signage-card" id="signageCard">
+      <!-- Logo -->
+      <div class="signage-logo">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="30" y="24" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="currentColor">WILD</text>
+          <text x="30" y="38" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="currentColor">GOOSE</text>
+        </svg>
+      </div>
+
+      <!-- Title -->
+      <h1 class="signage-title">Wild Goose</h1>
+      <p class="signage-subtitle">Aberdeen</p>
+
+      <!-- QR Code Placeholder -->
+      <div class="qr-container" id="signageQr">
+        <svg id="qrSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="200" fill="#ffffff"/>
+          <text x="100" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#999">QR Code</text>
+        </svg>
+      </div>
+
+      <!-- Scan prompt -->
+      <p class="scan-text">Scan for Menu</p>
+      <p class="scan-subtext">View our full menu on your phone</p>
+    </div>
+
+    <div class="controls">
+      <button onclick="window.print()">Print Signage</button>
+      <button onclick="downloadSvg()">Download SVG</button>
+    </div>
+  </div>
+
+  <script src="qr-code-generator.js"></script>
+  <script>
+    // Generate QR code for menu URL and inject into signage
+    var menuUrl = 'https://wild-goose.co.uk/digital-menu';
+
+    function generateSignageQR() {
+      var qrSvg = generateQRCodeSVG(menuUrl, {
+        size: 200,
+        fgColor: '#1a1a1a',
+        bgColor: '#ffffff'
+      });
+      document.getElementById('signageQr').innerHTML = qrSvg;
+    }
+
+    function downloadSvg() {
+      var svgEl = document.querySelector('#signageQr svg');
+      if (!svgEl) return;
+      var svgData = new XMLSerializer().serializeToString(svgEl);
+      var blob = new Blob([svgData], { type: 'image/svg+xml' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'wild-goose-qr-code.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Generate on load
+    if (typeof generateQRCodeSVG === 'function') {
+      generateSignageQR();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild Goose — QR Code Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f0;
+      color: #1a1a1a;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 32px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #c9a96e;
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.15);
+    }
+    button {
+      padding: 12px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      background: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #333; }
+    .btn-gold {
+      background: #c9a96e;
+      color: #1a1a1a;
+    }
+    .btn-gold:hover { background: #dfc191; }
+    .output {
+      margin-top: 40px;
+      text-align: center;
+    }
+    .qr-preview {
+      display: inline-block;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .qr-preview svg {
+      width: 250px;
+      height: 250px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    canvas { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>QR Code Generator</h1>
+    <p class="subtitle">Generate a branded QR code for the Wild Goose digital menu.</p>
+
+    <label for="menuUrl">Menu URL</label>
+    <input type="url" id="menuUrl" value="https://wild-goose.co.uk/digital-menu" placeholder="https://...">
+
+    <button class="btn-gold" onclick="generate()">Generate QR Code</button>
+
+    <div class="output" id="output" style="display:none;">
+      <div class="qr-preview" id="qrPreview"></div>
+      <div class="actions">
+        <button onclick="downloadSVG()">Download SVG</button>
+        <button onclick="downloadPNG()">Download PNG (300dpi)</button>
+      </div>
+    </div>
+
+    <canvas id="pngCanvas"></canvas>
+  </div>
+
+  <script src="qr-code-generator.js"></script>
+  <script>
+    function generate() {
+      var url = document.getElementById('menuUrl').value.trim();
+      if (!url) return;
+
+      var svg = generateQRCodeSVG(url, {
+        size: 300,
+        fgColor: '#1a1a1a',
+        bgColor: '#ffffff'
+      });
+
+      var output = document.getElementById('output');
+      var preview = document.getElementById('qrPreview');
+      preview.innerHTML = svg;
+      output.style.display = 'block';
+    }
+
+    function downloadSVG() {
+      var svgEl = document.querySelector('#qrPreview svg');
+      if (!svgEl) return;
+      var data = new XMLSerializer().serializeToString(svgEl);
+      var blob = new Blob([data], { type: 'image/svg+xml' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wild-goose-qr-code.svg';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function downloadPNG() {
+      var svgEl = document.querySelector('#qrPreview svg');
+      if (!svgEl) return;
+
+      // 300dpi at ~3 inches = 900px
+      var pxSize = 900;
+      var data = new XMLSerializer().serializeToString(svgEl);
+      var canvas = document.getElementById('pngCanvas');
+      canvas.width = pxSize;
+      canvas.height = pxSize;
+      var ctx = canvas.getContext('2d');
+
+      var img = new Image();
+      img.onload = function () {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pxSize, pxSize);
+        ctx.drawImage(img, 0, 0, pxSize, pxSize);
+        canvas.toBlob(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'wild-goose-qr-code-300dpi.png';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }, 'image/png');
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(data);
+    }
+
+    // Auto-generate on load
+    generate();
+  </script>
+</body>
+</html>
