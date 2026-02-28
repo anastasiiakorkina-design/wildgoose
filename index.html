@@ -1,657 +1,631 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wild Goose Aberdeen — Digital Menu. Brunch, small plates, cocktails & more. Locally sourced, boldly crafted.">
-  <meta name="theme-color" content="#1a1a1a">
-  <title>Wild Goose | Menu</title>
+  <meta name="description" content="Anastasiia Korkina — Frontend Developer & UI/UX Designer creating websites, brands, and product interfaces that convert and inspire.">
+  <meta name="keywords" content="frontend developer, UI/UX designer, web design, branding, React, Figma, Anastasiia Korkina">
+  <meta name="author" content="Anastasiia Korkina">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Anastasiia Korkina — Frontend Developer & UI/UX Designer">
+  <meta property="og:description" content="Creative developer with a strong eye for design. Building digital products that convert and inspire.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Anastasiia Korkina — Frontend Developer & UI/UX Designer</title>
+
+  <!-- Google Fonts: Space Grotesk (headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="logo">
-        <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <text x="30" y="24" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="currentColor">WILD</text>
-          <text x="30" y="38" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="currentColor">GOOSE</text>
-        </svg>
-        <div class="logo-text">
-          <h1>Wild Goose</h1>
-          <span class="tagline">Aberdeen · Union Terrace Gardens</span>
-        </div>
+  <!-- ============================================================
+       NAVBAR — Fixed, animated on scroll, with theme toggle
+  ============================================================ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container navbar__inner">
+
+      <!-- Logo -->
+      <a href="#hero" class="navbar__logo" aria-label="Anastasiia Korkina — Home">
+        <span class="logo-initials">AK</span>
+        <span class="logo-name">Anastasiia Korkina</span>
+      </a>
+
+      <!-- Desktop navigation links -->
+      <nav class="navbar__links" aria-label="Main navigation">
+        <a href="#about"    class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact"  class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Actions: theme toggle + CTA + hamburger -->
+      <div class="navbar__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <!-- Sun icon (visible in dark mode) -->
+          <span class="theme-toggle__icon theme-toggle__sun" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </span>
+          <!-- Moon icon (visible in light mode) -->
+          <span class="theme-toggle__icon theme-toggle__moon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <a href="#contact" class="btn btn--primary btn--sm navbar__cta">Let's Talk</a>
+
+        <!-- Mobile hamburger button -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#about"    class="mobile-nav-link">About</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#contact"  class="mobile-nav-link">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Navigation -->
-  <nav class="menu-nav" id="menuNav" aria-label="Menu sections">
-    <div class="nav-inner">
-      <button class="nav-link active" data-section="brunch">Brunch</button>
-      <button class="nav-link" data-section="small-plates">Small Plates</button>
-      <button class="nav-link" data-section="how-bao-now">How Bao Now</button>
-      <button class="nav-link" data-section="cocktails">Cocktails</button>
-      <button class="nav-link" data-section="drinks">Drinks</button>
-    </div>
-  </nav>
+  <main>
 
-  <!-- Main Content -->
-  <main class="menu-content">
+    <!-- ============================================================
+         HERO SECTION — Full viewport, bold headline, CTAs
+    ============================================================ -->
+    <section class="hero" id="hero" aria-label="Introduction">
 
-    <!-- Brunch Section -->
-    <section class="menu-section" id="brunch">
-      <div class="section-header">
-        <h2>Brunch</h2>
-        <p class="section-desc">A modern brunch spot serving bold, locally sourced dishes in a relaxed, refined setting.</p>
+      <!-- Decorative background -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__dot-grid"></div>
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__orb hero__orb--3"></div>
       </div>
 
-      <div class="menu-subsection">
-        <h3>The Classics</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">The Full Shire</h4>
-            <span class="item-price">£16.95</span>
-          </div>
-          <p class="item-desc">Ballindalloch pork or venison sausage, thick-cut local bacon, house hash browns, black pudding, farm-fresh eggs, sourdough toast</p>
+      <div class="container hero__content">
+        <!-- Availability badge -->
+        <div class="hero__badge">
+          <span class="badge__pulse"></span>
+          Available for new projects
         </div>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Estate Stack</h4>
-            <span class="item-price">£16.95</span>
-          </div>
-          <p class="item-desc">Focaccia topped with Aberdeen Angus fillet, halloumi, smashed avocado, chimichurri &amp; poached egg</p>
+        <!-- Main headline -->
+        <h1 class="hero__headline">
+          I Design &amp; Build<br>
+          <em class="headline-accent">Digital Experiences.</em>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="hero__subheadline">
+          Frontend Developer &amp; UI/UX Designer creating websites,
+          brands, and product interfaces.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary btn--lg">
+            View Projects
+            <svg class="btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--outline btn--lg">
+            Contact Me
+          </a>
         </div>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Gin &amp; Smoked</h4>
-            <span class="item-price">£15.75</span>
-          </div>
-          <p class="item-desc">Amity gin-cured smoked salmon, cream cheese, pickled cucumber, poached eggs on toasted sourdough</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Venison Loin</h4>
-            <span class="item-price">£17.50</span>
-          </div>
-          <p class="item-desc">Venison loin harvested from around the shire, hash browns, poached eggs &amp; hollandaise</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Eggs Benedict</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Bread &amp; Buttery Benedict</h4>
-            <span class="item-price">£14.50</span>
-          </div>
-          <p class="item-desc">Savoury bread &amp; butter pudding made from house offcuts and Aberdeen butteries, topped with decadent hollandaise</p>
-        </div>
-
-        <div class="menu-item-options">
-          <p class="options-label">Choose your topping:</p>
-          <div class="option">
-            <span>Amity Cold-Smoked Salmon</span>
-            <span class="option-price">+£3.00</span>
-          </div>
-          <div class="option">
-            <span>Ballindalloch Streaky Bacon</span>
-            <span class="option-price">+£2.50</span>
-          </div>
-          <div class="option">
-            <span>Garlic Mushroom &amp; Spinach</span>
-            <span class="option-price">+£2.00</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Bowls &amp; Light</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Crème Brûlée Porridge</h4>
-            <span class="item-price">£9.50</span>
-          </div>
-          <p class="item-desc">Creamy Scottish oats with a caramelised brûlée top, seasonal compote &amp; toasted seeds</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Turkish Eggs</h4>
-            <span class="item-price">£13.95</span>
-          </div>
-          <p class="item-desc">Whipped garlic yoghurt, poached eggs, chilli butter, fresh herbs &amp; sourdough</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Açai Bowl</h4>
-            <span class="item-price">£11.50</span>
-          </div>
-          <p class="item-desc">Blended açai, banana, granola, fresh berries, coconut flakes &amp; honey drizzle</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Crêpes</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Sweet Crêpe</h4>
-            <span class="item-price">£12.50</span>
-          </div>
-          <p class="item-desc">Fresh berries, Chantilly cream, maple syrup &amp; toasted almonds</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Savoury Crêpe</h4>
-            <span class="item-price">£13.95</span>
-          </div>
-          <p class="item-desc">Smoked ham, Gruyère, spinach &amp; free-range egg</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Extras</h3>
-        <div class="extras-grid">
-          <div class="extra-item">
-            <span>Hash Brown</span>
-            <span class="item-price">£3.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Halloumi</span>
-            <span class="item-price">£3.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Smoked Salmon</span>
-            <span class="item-price">£4.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Streaky Bacon</span>
-            <span class="item-price">£3.00</span>
-          </div>
-          <div class="extra-item">
-            <span>Poached Eggs</span>
-            <span class="item-price">£2.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Avocado</span>
-            <span class="item-price">£3.00</span>
-          </div>
-          <div class="extra-item">
-            <span>Sourdough Toast</span>
-            <span class="item-price">£2.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Black Pudding</span>
-            <span class="item-price">£3.00</span>
-          </div>
+        <!-- Animated scroll indicator -->
+        <div class="hero__scroll-hint" aria-hidden="true">
+          <div class="scroll-line"></div>
+          <span>Scroll</span>
         </div>
       </div>
     </section>
 
-    <!-- Small Plates Section -->
-    <section class="menu-section" id="small-plates" hidden>
-      <div class="section-header">
-        <h2>Small Plates</h2>
-        <p class="section-desc">A refined yet relaxed evening experience with bold small plates crafted from local ingredients. We recommend 2–3 plates per person for sharing.</p>
-      </div>
+    <!-- ============================================================
+         ABOUT SECTION — Bio, photo placeholder, skill tags
+    ============================================================ -->
+    <section class="section about" id="about" aria-label="About Anastasiia">
+      <div class="container">
+        <div class="about__grid">
 
-      <div class="menu-subsection">
-        <h3>From the Sea</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Seared Scallops</h4>
-            <span class="item-price">£15.95</span>
+          <!-- Avatar visual (CSS-only, no image needed) -->
+          <div class="about__visual reveal reveal--left">
+            <div class="avatar-wrap">
+              <div class="avatar-card" aria-hidden="true">
+                <!-- Decorative geometric background -->
+                <div class="avatar-bg">
+                  <div class="avatar-orb avatar-orb--1"></div>
+                  <div class="avatar-orb avatar-orb--2"></div>
+                  <div class="avatar-orb avatar-orb--3"></div>
+                  <div class="avatar-grid"></div>
+                </div>
+                <!-- Initials overlay -->
+                <div class="avatar-initials">AK</div>
+                <!-- Decorative ring -->
+                <div class="avatar-ring"></div>
+              </div>
+              <!-- Floating badge -->
+              <div class="avatar-badge">
+                <span class="avatar-badge__icon">✦</span>
+                Design &times; Code
+              </div>
+            </div>
           </div>
-          <p class="item-desc">Seared scallops on roasted sweet potato purée, finished with crispy prosciutto &amp; capers</p>
-        </div>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Mini Scottish Seafood Platter</h4>
-            <span class="item-price">£13.95</span>
+          <!-- Text content -->
+          <div class="about__text reveal reveal--right">
+            <div class="section-label">About Me</div>
+            <h2 class="section-heading">Creative developer with a design&#8209;first mindset</h2>
+
+            <p class="about__bio">
+              Creative developer with a strong eye for design and user experience. I combine aesthetics and functionality to build digital products that convert and inspire.
+            </p>
+            <p class="about__bio">
+              Whether it's crafting a seamless web experience, designing a compelling brand identity, or building a pixel-perfect interface — I bring both technical precision and creative vision to every project.
+            </p>
+
+            <!-- Skill tags -->
+            <div class="skills">
+              <p class="skills__label">Skills &amp; Tools</p>
+              <ul class="skills__tags" role="list">
+                <li class="skill-tag" role="listitem">HTML</li>
+                <li class="skill-tag" role="listitem">CSS</li>
+                <li class="skill-tag" role="listitem">JavaScript</li>
+                <li class="skill-tag" role="listitem">React</li>
+                <li class="skill-tag" role="listitem">UI/UX</li>
+                <li class="skill-tag" role="listitem">Figma</li>
+                <li class="skill-tag" role="listitem">Branding</li>
+                <li class="skill-tag" role="listitem">Web Design</li>
+              </ul>
+            </div>
           </div>
-          <p class="item-desc">Ugie Smokehouse salmon, Amity smoked fish, pickled shellfish, horseradish cream &amp; oatcakes</p>
-        </div>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Salt &amp; Chilli Squid</h4>
-            <span class="item-price">£11.95</span>
-          </div>
-          <p class="item-desc">Crispy squid, sriracha mayo, fresh lime &amp; micro herbs</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>From the Land</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Aberdeen Angus Fillet Tail</h4>
-            <span class="item-price">£16.95</span>
-          </div>
-          <p class="item-desc">Tender Aberdeen Angus fillet tail, house-made hash brown, chimichurri</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">The Shire Charcuterie</h4>
-            <span class="item-price">£12.95</span>
-          </div>
-          <p class="item-desc">Royal Deeside cheese, smoky chorizo, salty salami, cornichons, oatcakes &amp; chutney</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Chicken Liver Parfait</h4>
-            <span class="item-price">£10.95</span>
-          </div>
-          <p class="item-desc">Smooth parfait, red onion jam, toasted brioche &amp; micro salad</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Garden &amp; Grains</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Burrata</h4>
-            <span class="item-price">£12.95</span>
-          </div>
-          <p class="item-desc">Creamy burrata with gin-macerated peach, jalapeño, basil oil &amp; sourdough crisps</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Hummus Bowl</h4>
-            <span class="item-price">£8.50</span>
-          </div>
-          <p class="item-desc">Silky house hummus, crispy chickpeas, za'atar, warm flatbread &amp; pickled vegetables</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Roasted Cauliflower</h4>
-            <span class="item-price">£10.50</span>
-          </div>
-          <p class="item-desc">Spiced roasted cauliflower, tahini dressing, pomegranate, toasted pine nuts &amp; fresh herbs</p>
         </div>
       </div>
     </section>
 
-    <!-- How Bao Now Section -->
-    <section class="menu-section" id="how-bao-now" hidden>
-      <div class="section-header">
-        <h2>How Bao Now</h2>
-        <p class="section-desc">Asian-inspired street food bites from the downstairs bar. Bold flavours, served casual.</p>
-      </div>
+    <!-- ============================================================
+         PROJECTS SECTION — 3 cards with hover animations
+    ============================================================ -->
+    <section class="section projects" id="projects" aria-label="Featured projects">
+      <div class="container">
 
-      <div class="menu-subsection">
-        <h3>Bao Buns</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Crispy Pork Belly Bao</h4>
-            <span class="item-price">£8.95</span>
-          </div>
-          <p class="item-desc">Slow-braised pork belly, hoisin, pickled daikon, spring onion &amp; crushed peanuts</p>
+        <div class="section-header text-center reveal">
+          <div class="section-label">Work</div>
+          <h2 class="section-heading">Featured Projects</h2>
+          <p class="section-desc">
+            A selection of recent projects spanning web design, UI/UX, and digital experiences.
+          </p>
         </div>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Tempura Prawn Bao</h4>
-            <span class="item-price">£9.50</span>
-          </div>
-          <p class="item-desc">Crispy tempura king prawn, sriracha mayo, pickled ginger &amp; sesame</p>
-        </div>
+        <div class="projects__grid">
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Korean Fried Chicken Bao</h4>
-            <span class="item-price">£8.95</span>
-          </div>
-          <p class="item-desc">Crispy chicken thigh, gochujang glaze, kimchi slaw &amp; toasted sesame</p>
-        </div>
+          <!-- ── Project 1: WildGoose ── -->
+          <article class="project-card reveal" aria-label="Wild Goose project">
+            <div class="project-card__visual pv--wildgoose">
+              <!-- Browser chrome decoration -->
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <!-- Abstract website mockup content -->
+              <div class="pv__body" aria-hidden="true">
+                <div class="pv__logo-circle"></div>
+                <div class="pv__lines">
+                  <div class="pv__line pv__line--title"></div>
+                  <div class="pv__line pv__line--sub"></div>
+                  <div class="pv__line pv__line--sub pv__line--shorter"></div>
+                </div>
+                <div class="pv__cta-btn"></div>
+              </div>
+              <!-- Hover overlay -->
+              <div class="project-card__overlay">
+                <a href="https://anastasiiakorkina-design.github.io/wildgoose/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Live
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">Web Design</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Wild Goose</h3>
+              <p class="project-card__desc">Modern landing page design with clean layout, bold typography and strong brand identity.</p>
+              <a href="https://anastasiiakorkina-design.github.io/wildgoose/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Mushroom &amp; Tofu Bao <span class="dietary-tag">VG</span></h4>
-            <span class="item-price">£7.95</span>
-          </div>
-          <p class="item-desc">Crispy tofu, shiitake mushroom, teriyaki glaze, pickled cucumber &amp; coriander</p>
-        </div>
-      </div>
+          <!-- ── Project 2: VladTransport ── -->
+          <article class="project-card reveal" aria-label="Vlad Transport project">
+            <div class="project-card__visual pv--transport">
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <div class="pv__body pv__body--transport" aria-hidden="true">
+                <div class="pv__nav-bar">
+                  <div class="pv__nav-logo"></div>
+                  <div class="pv__nav-links"><span></span><span></span><span></span></div>
+                </div>
+                <div class="pv__hero-block">
+                  <div class="pv__hero-lines">
+                    <div class="pv__line pv__line--title"></div>
+                    <div class="pv__line pv__line--sub"></div>
+                  </div>
+                  <div class="pv__hero-cta"></div>
+                </div>
+                <div class="pv__cards-row">
+                  <div class="pv__mini-card"></div>
+                  <div class="pv__mini-card"></div>
+                  <div class="pv__mini-card"></div>
+                </div>
+              </div>
+              <div class="project-card__overlay">
+                <a href="https://anastasiiakorkina-design.github.io/vladtransporttest/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Live
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">Corporate Web</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Vlad Transport</h3>
+              <p class="project-card__desc">Corporate transport website with structured layout and conversion-focused UX.</p>
+              <a href="https://anastasiiakorkina-design.github.io/vladtransporttest/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
 
-      <div class="menu-subsection">
-        <h3>Sides &amp; Bites</h3>
+          <!-- ── Project 3: Food Project ── -->
+          <article class="project-card reveal" aria-label="Food Project">
+            <div class="project-card__visual pv--food">
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <div class="pv__body pv__body--food" aria-hidden="true">
+                <div class="pv__food-hero">
+                  <div class="pv__food-plate"></div>
+                  <div class="pv__food-lines">
+                    <div class="pv__line pv__line--title"></div>
+                    <div class="pv__line pv__line--sub"></div>
+                  </div>
+                </div>
+                <div class="pv__food-cats">
+                  <div class="pv__food-cat"></div>
+                  <div class="pv__food-cat pv__food-cat--active"></div>
+                  <div class="pv__food-cat"></div>
+                </div>
+                <div class="pv__food-cards">
+                  <div class="pv__food-card"></div>
+                  <div class="pv__food-card"></div>
+                </div>
+              </div>
+              <div class="project-card__overlay">
+                <a href="https://anastasiiakorkina-design.github.io/foodproject/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Live
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">Web Design</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Food Project</h3>
+              <p class="project-card__desc">Modern food delivery & restaurant website with vibrant visuals, intuitive navigation and appetising UX.</p>
+              <a href="https://anastasiiakorkina-design.github.io/foodproject/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Edamame</h4>
-            <span class="item-price">£5.50</span>
-          </div>
-          <p class="item-desc">Steamed edamame, chilli flakes, sea salt &amp; sesame oil</p>
-        </div>
+          <!-- ── Project 4: NexusMove AI ── -->
+          <article class="project-card reveal" aria-label="NexusMove AI project">
+            <div class="project-card__visual pv--nexus">
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <div class="pv__body pv__body--nexus" aria-hidden="true">
+                <div class="pv__nexus-hero">
+                  <div class="pv__nexus-badge"></div>
+                  <div class="pv__nexus-lines">
+                    <div class="pv__line pv__line--title"></div>
+                    <div class="pv__line pv__line--sub"></div>
+                    <div class="pv__line pv__line--sub pv__line--shorter"></div>
+                  </div>
+                </div>
+                <div class="pv__nexus-nodes" aria-hidden="true">
+                  <div class="pv__nx-node pv__nx-node--1"></div>
+                  <div class="pv__nx-node pv__nx-node--2"></div>
+                  <div class="pv__nx-node pv__nx-node--3"></div>
+                  <div class="pv__nx-arc"></div>
+                </div>
+              </div>
+              <div class="project-card__overlay">
+                <a href="https://nexus-move-ai.lovable.app"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Live
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">AI Product</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">NexusMove AI</h3>
+              <p class="project-card__desc">AI-powered movement intelligence platform with a sleek, modern interface and smooth, intuitive UX.</p>
+              <a href="https://nexus-move-ai.lovable.app"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Gyoza</h4>
-            <span class="item-price">£7.95</span>
-          </div>
-          <p class="item-desc">Pan-fried pork &amp; ginger gyoza, soy dipping sauce &amp; chilli oil</p>
-        </div>
+          <!-- ── Project 5: Amazon Logistics ── -->
+          <article class="project-card reveal" aria-label="Amazon Logistics project">
+            <div class="project-card__visual pv--amazon">
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <div class="pv__body pv__body--amazon" aria-hidden="true">
+                <div class="pv__amz-header">
+                  <div class="pv__amz-logo"></div>
+                  <div class="pv__amz-nav"><span></span><span></span><span></span></div>
+                </div>
+                <div class="pv__amz-grid">
+                  <div class="pv__amz-box"></div>
+                  <div class="pv__amz-box pv__amz-box--tall"></div>
+                  <div class="pv__amz-box"></div>
+                  <div class="pv__amz-box pv__amz-box--wide"></div>
+                </div>
+              </div>
+              <div class="project-card__overlay">
+                <a href="https://amazonlogistics.lovable.app"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Live
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">Corporate Web</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Amazon Logistics</h3>
+              <p class="project-card__desc">Logistics management interface with a structured, data-driven layout and conversion-focused design.</p>
+              <a href="https://amazonlogistics.lovable.app"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
 
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Loaded Fries</h4>
-            <span class="item-price">£7.50</span>
-          </div>
-          <p class="item-desc">Crispy fries, pulled pork, spring onion, sriracha &amp; togarashi seasoning</p>
+          <!-- ── Project 6: Canva — UoA SMM Design ── -->
+          <article class="project-card reveal" aria-label="University of Aberdeen SMM Design project">
+            <div class="project-card__visual pv--canva">
+              <div class="pv__chrome" aria-hidden="true">
+                <div class="pv__dots"><span></span><span></span><span></span></div>
+                <div class="pv__url-bar"></div>
+              </div>
+              <div class="pv__body pv__body--canva" aria-hidden="true">
+                <div class="pv__slide pv__slide--main">
+                  <div class="pv__slide-badge"></div>
+                  <div class="pv__slide-lines">
+                    <div class="pv__line pv__line--title"></div>
+                    <div class="pv__line pv__line--sub"></div>
+                  </div>
+                </div>
+                <div class="pv__slide-thumbs">
+                  <div class="pv__thumb pv__thumb--active"></div>
+                  <div class="pv__thumb"></div>
+                  <div class="pv__thumb"></div>
+                </div>
+              </div>
+              <div class="project-card__overlay">
+                <a href="https://www.canva.com/design/DAGl1NlVoUA/05AmlEfJYF5cn-Wvr6nlOw/edit?utm_content=DAGl1NlVoUA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn--ghost">
+                  View Design
+                  <svg class="btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <span class="project-card__tag">Presentation Design</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">UoA — SMM Design</h3>
+              <p class="project-card__desc">Social media marketing design presentation created for University of Aberdeen, showcasing brand strategy and visual communication.</p>
+              <a href="https://www.canva.com/design/DAGl1NlVoUA/05AmlEfJYF5cn-Wvr6nlOw/edit?utm_content=DAGl1NlVoUA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-card__link">
+                View Design
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- Cocktails Section -->
-    <section class="menu-section" id="cocktails" hidden>
-      <div class="section-header">
-        <h2>Cocktails</h2>
-        <p class="section-desc">Bold, creative cocktails crafted with local spirits and seasonal ingredients. Perfect for sipping from brunch hours into the evening.</p>
-      </div>
+    <!-- ============================================================
+         SERVICES SECTION — 4 clean service blocks
+    ============================================================ -->
+    <section class="section services" id="services" aria-label="Services offered">
+      <div class="container">
 
-      <div class="menu-subsection">
-        <h3>Signature Cocktails</h3>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">The Nippy Sweetie</h4>
-            <span class="item-price">£11.50</span>
-          </div>
-          <p class="item-desc">Spicy Vespero tequila, homemade basilcello, grapefruit, fizz &amp; Tajin rim</p>
+        <div class="section-header text-center reveal">
+          <div class="section-label">What I Do</div>
+          <h2 class="section-heading">Services</h2>
+          <p class="section-desc">
+            From concept to launch — end-to-end digital design and development.
+          </p>
         </div>
 
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Stalk of the Town</h4>
-            <span class="item-price">£11.50</span>
+        <div class="services__grid">
+
+          <!-- Service 1: Frontend Development -->
+          <div class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div class="service-card__num">01</div>
+            <h3 class="service-card__title">Frontend Development</h3>
+            <p class="service-card__desc">Building fast, responsive, and accessible websites with modern technologies. Clean, maintainable code that performs beautifully across all devices.</p>
           </div>
-          <p class="item-desc">Arbikie strawberry vodka, vanilla liqueur, cranberry &amp; rhubarb cordial</p>
-        </div>
 
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Settle Petal</h4>
-            <span class="item-price">£11.75</span>
+          <!-- Service 2: UI/UX Design -->
+          <div class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="service-card__num">02</div>
+            <h3 class="service-card__title">UI/UX Design</h3>
+            <p class="service-card__desc">Designing intuitive digital experiences for web and mobile. User-centred interfaces that are both beautiful and conversion-driven.</p>
           </div>
-          <p class="item-desc">Little Brown Dog Aberdeenshire Foraged Gin, elderflower, mint, lemon &amp; ginger beer</p>
-        </div>
 
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Auld Fashioned</h4>
-            <span class="item-price">£12.50</span>
+          <!-- Service 3: Branding & Logotype -->
+          <div class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="service-card__num">03</div>
+            <h3 class="service-card__title">Branding &amp; Logotype Design</h3>
+            <p class="service-card__desc">Creating distinctive visual identities that tell your brand's story. From logo design to complete brand systems that leave a lasting impression.</p>
           </div>
-          <p class="item-desc">Highland single malt, house-smoked bitters, Demerara sugar, orange zest</p>
-        </div>
 
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Garden Party</h4>
-            <span class="item-price">£11.50</span>
+          <!-- Service 4: Presentation & Visual Design -->
+          <div class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="service-card__num">04</div>
+            <h3 class="service-card__title">Presentation &amp; Visual Design</h3>
+            <p class="service-card__desc">Crafting compelling presentation decks and visual materials that communicate ideas clearly and make a powerful first impression.</p>
           </div>
-          <p class="item-desc">Hendrick's gin, cucumber, elderflower tonic, fresh mint &amp; lemon</p>
-        </div>
 
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Northern Espresso Martini</h4>
-            <span class="item-price">£12.00</span>
-          </div>
-          <p class="item-desc">Vodka, Aberdeenshire cold-brew coffee, coffee liqueur &amp; vanilla</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Brunch Cocktails</h3>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Wild Bellini</h4>
-            <span class="item-price">£10.50</span>
-          </div>
-          <p class="item-desc">Prosecco, white peach purée &amp; a dash of raspberry liqueur</p>
-        </div>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Bloody Mary</h4>
-            <span class="item-price">£11.00</span>
-          </div>
-          <p class="item-desc">Vodka, house-spiced tomato juice, celery, Worcestershire &amp; tabasco</p>
-        </div>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Mimosa</h4>
-            <span class="item-price">£9.50</span>
-          </div>
-          <p class="item-desc">Chilled prosecco &amp; freshly squeezed orange juice</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>0% Cocktails</h3>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Raspberry Tart</h4>
-            <span class="item-price">£6.50</span>
-          </div>
-          <p class="item-desc">Raspberry syrup, hibiscus syrup, lemon juice, faba &amp; cranberry juice</p>
-        </div>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Garden Spritz</h4>
-            <span class="item-price">£6.00</span>
-          </div>
-          <p class="item-desc">Seedlip Garden, elderflower tonic, cucumber &amp; fresh mint</p>
-        </div>
-
-        <div class="menu-item cocktail-item">
-          <div class="item-header">
-            <h4 class="item-name">Ginger Negroni</h4>
-            <span class="item-price">£6.50</span>
-          </div>
-          <p class="item-desc">Lyre's Italian Orange, ginger beer, rosemary &amp; orange peel</p>
         </div>
       </div>
     </section>
 
-    <!-- Drinks Section -->
-    <section class="menu-section" id="drinks" hidden>
-      <div class="section-header">
-        <h2>Drinks</h2>
-        <p class="section-desc">From Scottish craft beers to specialty coffee, matcha and beyond.</p>
-      </div>
+    <!-- ============================================================
+         CONTACT SECTION — Email, social links
+    ============================================================ -->
+    <section class="section contact" id="contact" aria-label="Contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container">
 
-      <div class="menu-subsection">
-        <h3>Coffee &amp; Tea</h3>
-        <div class="extras-grid">
-          <div class="extra-item">
-            <span>Espresso</span>
-            <span class="item-price">£3.00</span>
+        <div class="contact__inner reveal">
+          <div class="section-label text-center">Get In Touch</div>
+          <h2 class="section-heading text-center">
+            Let's build something<br>great together.
+          </h2>
+          <p class="contact__sub text-center">
+            Have a project in mind? I'd love to hear about it.
+            Send me a message and let's create something amazing.
+          </p>
+
+          <!-- Primary CTA -->
+          <div class="contact__actions">
+            <a href="mailto:anastasiiakorkina@gmail.com" class="btn btn--primary btn--lg contact__email-btn">
+              <svg class="btn__icon--left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              anastasiiakorkina@gmail.com
+            </a>
           </div>
-          <div class="extra-item">
-            <span>Americano</span>
-            <span class="item-price">£3.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Flat White</span>
-            <span class="item-price">£3.80</span>
-          </div>
-          <div class="extra-item">
-            <span>Cappuccino</span>
-            <span class="item-price">£3.80</span>
-          </div>
-          <div class="extra-item">
-            <span>Latte</span>
-            <span class="item-price">£3.80</span>
-          </div>
-          <div class="extra-item">
-            <span>Matcha Latte</span>
-            <span class="item-price">£4.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Chai Latte</span>
-            <span class="item-price">£4.20</span>
-          </div>
-          <div class="extra-item">
-            <span>Hot Chocolate</span>
-            <span class="item-price">£4.00</span>
-          </div>
-          <div class="extra-item">
-            <span>Selection of Teas</span>
-            <span class="item-price">£3.20</span>
+
+          <!-- Social links -->
+          <div class="contact__social" role="list" aria-label="Social media links">
+            <a href="#" class="social-link" role="listitem" aria-label="LinkedIn profile" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <span class="social-divider" aria-hidden="true">·</span>
+            <a href="#" class="social-link" role="listitem" aria-label="Behance portfolio" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h8c2 0 4 1 4 3.5S12 11 10 11H2V4z"/><path d="M2 11h9c2.5 0 4.5 1 4.5 3.5S13.5 18 11 18H2v-7z"/><path d="M14.5 5h5M14 9h6M14.5 14h5"/></svg>
+              Behance
+            </a>
+            <span class="social-divider" aria-hidden="true">·</span>
+            <a href="https://github.com/anastasiiakorkina-design" class="social-link" role="listitem" aria-label="GitHub profile" rel="noopener noreferrer" target="_blank">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
           </div>
         </div>
-        <p class="menu-note">Oat, soy &amp; almond milk available — no extra charge</p>
-      </div>
 
-      <div class="menu-subsection">
-        <h3>Draught Beer &amp; Cider</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Fierce Pilsner</h4>
-            <span class="item-price">£5.80</span>
-          </div>
-          <p class="item-desc">Crisp Aberdeen-brewed pilsner — Fierce Beer, Aberdeen</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">BrewDog Punk IPA</h4>
-            <span class="item-price">£5.80</span>
-          </div>
-          <p class="item-desc">Light, golden, hoppy — Ellon, Aberdeenshire</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Thistly Cross Cider</h4>
-            <span class="item-price">£5.50</span>
-          </div>
-          <p class="item-desc">Scottish craft cider — naturally fermented</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Tennent's Lager</h4>
-            <span class="item-price">£5.20</span>
-          </div>
-          <p class="item-desc">Scotland's favourite lager</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Wine</h3>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">House White — Pinot Grigio</h4>
-            <span class="item-price">£6.50 / £24.00</span>
-          </div>
-          <p class="item-desc">Crisp, light &amp; refreshing — Italy</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">House Red — Malbec</h4>
-            <span class="item-price">£7.00 / £26.00</span>
-          </div>
-          <p class="item-desc">Rich, velvety with dark fruit — Argentina</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">House Rosé — Provence</h4>
-            <span class="item-price">£6.80 / £25.00</span>
-          </div>
-          <p class="item-desc">Pale, dry &amp; elegant — France</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="item-header">
-            <h4 class="item-name">Prosecco</h4>
-            <span class="item-price">£7.50 / £28.00</span>
-          </div>
-          <p class="item-desc">Light, fizzy &amp; celebratory — Italy</p>
-        </div>
-      </div>
-
-      <div class="menu-subsection">
-        <h3>Soft Drinks</h3>
-        <div class="extras-grid">
-          <div class="extra-item">
-            <span>Fever-Tree Tonic</span>
-            <span class="item-price">£3.00</span>
-          </div>
-          <div class="extra-item">
-            <span>Fever-Tree Ginger Beer</span>
-            <span class="item-price">£3.00</span>
-          </div>
-          <div class="extra-item">
-            <span>Fresh Orange Juice</span>
-            <span class="item-price">£3.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Apple Juice</span>
-            <span class="item-price">£3.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Sparkling Water</span>
-            <span class="item-price">£2.50</span>
-          </div>
-          <div class="extra-item">
-            <span>Still Water</span>
-            <span class="item-price">£2.50</span>
-          </div>
-        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-info">
-        <p class="footer-brand">Wild Goose</p>
-        <p>Union Terrace Gardens, Aberdeen AB10 1NE</p>
-        <p>Open: Mon &amp; Thurs–Sun, 9am until late</p>
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <a href="#hero" class="footer__logo" aria-label="Back to top">
+          <span class="logo-initials footer__logo-initials">AK</span>
+          Anastasiia Korkina
+        </a>
+        <p class="footer__tagline">Frontend Developer &amp; UI/UX Designer</p>
       </div>
-      <div class="footer-links">
-        <a href="https://wild-goose.co.uk/book-a-table" target="_blank" rel="noopener" class="btn-book">Book a Table</a>
+
+      <div class="footer__right">
+        <p class="footer__copy">&copy; 2025 Anastasiia Korkina. All rights reserved.</p>
+        <a href="#hero" class="back-to-top" aria-label="Back to top of page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
       </div>
-      <p class="footer-note">Please inform staff of any allergies or dietary requirements.<br>A discretionary 10% service charge may be added for parties of 6 or more.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="portfolio.js"></script>
 </body>
 </html>
